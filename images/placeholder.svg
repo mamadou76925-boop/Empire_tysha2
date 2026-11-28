@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Photo à venir">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F7F4"/><stop offset="1" stop-color="#E8DDC9"/></linearGradient></defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <g fill="none" stroke="#E5A923" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="M190 320 L300 225 L410 320"/><path d="M215 305 V395 H385 V305"/><rect x="278" y="335" width="44" height="60"/>
+  </g>
+  <text x="300" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#777">Photo à venir</text>
+</svg>
