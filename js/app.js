@@ -31,8 +31,8 @@ const SOCIALS = [
 ];
 // Numéro WhatsApp de la boutique, format international sans « + » ni espaces (ex. "221770000000").
 // Laisser vide tant que le numéro n'est pas renseigné : le bouton WhatsApp n'est alors pas affiché.
-const WHATSAPP_NUMERO = "221776714245";
-// Numéros pour recevoir les paiements mobiles (format affiché au client, ex. "77 671 42 45").
+const WHATSAPP_NUMERO = "221771417148";
+// Numéros pour recevoir les paiements mobiles (format affiché au client, ex. "77 141 71 48").
 // Laisser vide : le client est alors invité à vous écrire sur WhatsApp pour recevoir le numéro.
 const WAVE_NUMERO = "";
 const ORANGE_MONEY_NUMERO = "";
@@ -240,7 +240,7 @@ const PAGES_LEGALES = {
     <h3>Sur votre téléphone</h3>
     <p>Le site garde dans votre navigateur votre panier et vos produits favoris. Vous pouvez les effacer à tout moment en vidant les données du site dans votre navigateur.</p>
     <h3>Vos droits</h3>
-    <p>Vous pouvez nous demander de corriger ou de supprimer vos informations en nous écrivant sur WhatsApp ou au +221 77 671 42 45.</p>`],
+    <p>Vous pouvez nous demander de corriger ou de supprimer vos informations en nous écrivant sur WhatsApp ou au +221 77 141 71 48.</p>`],
   cgv: ["Conditions générales de vente", `
     <h3>Produits et prix</h3>
     <p>Les prix sont indiqués en francs CFA (FCFA). Les produits sont vendus dans la limite du stock disponible. Les photos sont données à titre indicatif.</p>
@@ -253,7 +253,7 @@ const PAGES_LEGALES = {
     <h3>Produit défectueux ou erreur</h3>
     <p>Si un produit est abîmé ou ne correspond pas à votre commande, contactez-nous rapidement après la livraison, avec une photo. Nous trouvons ensemble une solution : échange ou remboursement.</p>
     <h3>Contact</h3>
-    <p>WhatsApp ou téléphone : +221 77 671 42 45.</p>`],
+    <p>WhatsApp ou téléphone : +221 77 141 71 48.</p>`],
 };
 
 function pageLegale(cle) {
@@ -269,7 +269,7 @@ function pageAPropos() {
     <div class="apropos">
       <p>TYSHA EMPIRE est une boutique en ligne installée à Dakar. Nous vendons de la mode, des parfums, des accessoires et des produits de beauté.</p>
       <p>Les commandes sont livrées à Dakar et dans le reste du Sénégal. Le paiement et la livraison se règlent directement avec nous après votre commande.</p>
-      <p>Une question sur un produit ? Écrivez-nous sur WhatsApp ou appelez le +221 77 671 42 45.</p>
+      <p>Une question sur un produit ? Écrivez-nous sur WhatsApp ou appelez le +221 77 141 71 48.</p>
       <p><a class="btn" href="#/boutique">Voir la boutique</a></p>
     </div>`;
 }

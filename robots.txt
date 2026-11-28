@@ -1,0 +1,11 @@
+# robots.txt — TYSHA EMPIRE
+User-agent: *
+Allow: /
+
+# Fichiers techniques : inutiles dans Google
+Disallow: /supabase/
+Disallow: /migration/
+Disallow: /google-apps-script/
+Disallow: /sw.js
+
+Sitemap: https://tyshaempire.com/sitemap.xml
