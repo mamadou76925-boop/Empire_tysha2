@@ -24,7 +24,7 @@ const EMAIL_CONTACT = "";
 // Réseaux sociaux : renseigner l'adresse de la page pour rendre l'icône cliquable.
 // Tant que l'adresse est vide, l'icône est affichée mais n'est pas cliquable.
 const SOCIALS = [
-  { nom: "Facebook", url: "", icone: '<path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>' },
+  { nom: "Facebook", url: "https://www.facebook.com/share/1FsUoGibK9/?mibextid=wwXIfr", icone: '<path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>' },
   { nom: "Instagram", url: "", icone: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>' },
   { nom: "TikTok", url: "https://www.tiktok.com/@bb.tysha", icone: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/>' },
   { nom: "YouTube", url: "", icone: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>' },
@@ -51,6 +51,15 @@ const TEMOIGNAGES = [];
 const COMMANDES_WEBHOOK_URL = "";
 // Statistiques de visite (Plausible) : nom de domaine du site, ex. "tyshaempire.com". Vide = désactivé.
 const ANALYTICS_DOMAINE = "";
+// Vidéo de présentation (page d'accueil, sous la bannière). Déposez votre fichier dans images/video/
+// (MP4 conseillé, moins de 25 Mo). Si le fichier n'existe pas, la section se masque toute seule.
+// Mettre src: "" pour désactiver la section.
+const VIDEO_ACCUEIL = {
+  src: "images/video/presentation.mp4",
+  poster: "images/hero/hero-palmier.webp",   // image affichée avant la lecture
+  titre: "L'univers TYSHA EMPIRE",
+  texte: "Découvrez en vidéo l'élégance qui nous inspire.",
+};
 const PAIEMENTS = ["Paiement à la livraison", "Wave", "Orange Money"];
 
 const app = document.getElementById("app");
@@ -202,10 +211,99 @@ function coupsDeCoeur() {
   return choix;
 }
 
+const ICO = {
+  play: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',
+  son: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  muet: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>',
+  plein: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+};
+
+function sectionVideo() {
+  if (!VIDEO_ACCUEIL.src) return "";
+  return `
+    <section class="video-vitrine" id="videoVitrine" aria-labelledby="titreVideo">
+      <div class="container">
+        <div class="video-entete">
+          <h2 id="titreVideo">${esc(VIDEO_ACCUEIL.titre)}</h2>
+          <p>${esc(VIDEO_ACCUEIL.texte)}</p>
+        </div>
+        <div class="video-cadre" id="videoCadre">
+          <video preload="metadata" playsinline poster="${esc(VIDEO_ACCUEIL.poster)}">
+            <source src="${esc(VIDEO_ACCUEIL.src)}" type="video/mp4">
+          </video>
+          <button class="video-grand-play" type="button" data-v="grand" aria-label="Lire la vidéo">
+            <span class="video-grand-icone">${ICO.play}</span>
+          </button>
+          <div class="video-controles">
+            <button type="button" class="video-btn" data-v="play" aria-label="Lecture">${ICO.play}</button>
+            <span class="video-temps" data-v="temps">0:00</span>
+            <input class="video-barre" type="range" min="0" max="1000" value="0" step="1" aria-label="Position dans la vidéo" data-v="barre">
+            <button type="button" class="video-btn" data-v="son" aria-label="Couper le son">${ICO.son}</button>
+            <button type="button" class="video-btn" data-v="plein" aria-label="Plein écran">${ICO.plein}</button>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+function initVideoAccueil() {
+  const section = document.getElementById("videoVitrine");
+  const cadre = document.getElementById("videoCadre");
+  if (!section || !cadre) return;
+  const v = cadre.querySelector("video");
+  const el = (n) => cadre.querySelector(`[data-v="${n}"]`);
+  const [grand, btnPlay, btnSon, btnPlein, barre, temps] = ["grand", "play", "son", "plein", "barre", "temps"].map(el);
+  // Fichier absent ou illisible : on retire toute la section (pas de lecteur cassé).
+  v.querySelector("source").addEventListener("error", () => section.remove());
+
+  const fmt = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
+  const basculer = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+  const majEtat = () => {
+    const lecture = !v.paused && !v.ended;
+    cadre.classList.toggle("en-lecture", lecture);
+    if (lecture) cadre.classList.add("a-demarre");
+    btnPlay.innerHTML = lecture ? ICO.pause : ICO.play;
+    btnPlay.setAttribute("aria-label", lecture ? "Pause" : "Lecture");
+  };
+  const majTemps = () => {
+    const p = v.duration ? (v.currentTime / v.duration) * 1000 : 0;
+    barre.value = p;
+    barre.style.setProperty("--p", `${p / 10}%`);
+    temps.textContent = fmt(v.currentTime);
+  };
+
+  grand.addEventListener("click", basculer);
+  btnPlay.addEventListener("click", basculer);
+  v.addEventListener("click", basculer);
+  ["play", "pause", "ended"].forEach((e) => v.addEventListener(e, majEtat));
+  v.addEventListener("timeupdate", majTemps);
+  v.addEventListener("loadedmetadata", majTemps);
+  barre.addEventListener("input", () => {
+    if (v.duration) v.currentTime = (barre.value / 1000) * v.duration;
+    barre.style.setProperty("--p", `${barre.value / 10}%`);
+  });
+  btnSon.addEventListener("click", () => {
+    v.muted = !v.muted;
+    btnSon.innerHTML = v.muted ? ICO.muet : ICO.son;
+    btnSon.setAttribute("aria-label", v.muted ? "Remettre le son" : "Couper le son");
+  });
+  btnPlein.addEventListener("click", () => {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (cadre.requestFullscreen) cadre.requestFullscreen().catch(() => {});
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone
+  });
+  // Pause automatique quand la vidéo sort de l'écran.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }, { threshold: 0.2 }).observe(cadre);
+  }
+}
+
 function pageAccueil() {
   app.innerHTML = `
     <section class="hero">
       <img class="hero-photo" src="images/hero/hero-palmier.webp" alt="" width="1800" height="1356" fetchpriority="high">
+      <video class="hero-video" src="images/hero/hero-video.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div class="container hero-inner">
         <div class="hero-texte">
           <h1><span class="hero-pre">Bienvenue chez</span><span class="hero-nom">TYSHA EMPIRE</span></h1>
@@ -214,6 +312,7 @@ function pageAccueil() {
         </div>
       </div>
     </section>
+    ${sectionVideo()}
 
     <section class="container" aria-labelledby="titreCoeur">
       <div class="section-titre"><h2 id="titreCoeur">Nos coups de cœur</h2></div>
@@ -227,6 +326,13 @@ function pageAccueil() {
       <div class="avis-liste">${TEMOIGNAGES.map((t) => `<blockquote class="avis"><p>« ${esc(t.texte)} »</p><footer>— ${esc(t.nom)}</footer></blockquote>`).join("")}</div>
     </section>` : ""}
 `;
+  initVideoAccueil();
+  // Bannière animée : désactivée pour les personnes qui ont demandé moins d'animations (l'image fixe reste).
+  const hv = app.querySelector(".hero-video");
+  if (hv) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) hv.remove();
+    else { hv.addEventListener("error", () => hv.remove()); hv.play().catch(() => {}); }
+  }
 }
 
 const PAGES_LEGALES = {

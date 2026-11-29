@@ -19,8 +19,8 @@
   --ombre: 0 2px 10px rgba(7, 26, 53, .06);
   --ombre-forte: 0 8px 24px rgba(7, 26, 53, .12);
 
-  --font-titre: "Playfair Display", Georgia, serif;
-  --font-texte: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titre: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -106,11 +106,12 @@ a.social:hover { color: var(--or); }
 
 /* ---------- Accueil : bannière ---------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--blanc-casse); }
-.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 18% center; }
+.hero-photo, .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 18% center; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(248, 247, 244, .6); }   /* voile : lisibilité du texte sur mobile */
 .hero-inner { display: flex; align-items: center; justify-content: center; min-height: 460px; padding-block: 56px; }
 .hero-texte { text-align: center; max-width: 560px; }
 .hero h1 { margin: 0 0 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hero-texte h1 { font-family: 'Inter', sans-serif; }
 .hero-pre { font-size: clamp(1.15rem, 3.5vw, 1.6rem); font-weight: 500; font-style: italic; color: var(--marine-2); }
 .hero-nom { font-size: clamp(1.8rem, 7.4vw, 3.2rem); font-weight: 700; letter-spacing: .08em; line-height: 1.1; color: var(--marine); white-space: nowrap; }
 .hero-nom::after { content: ""; display: block; width: 56px; height: 2px; background: var(--or); margin: 14px auto 0; }
@@ -328,7 +329,7 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
 
   /* Bannière : plante à gauche, texte centré dans la zone claire à droite */
   .hero::before { background: linear-gradient(90deg, rgba(248, 247, 244, 0) 0%, rgba(248, 247, 244, 0) 35%, rgba(248, 247, 244, .55) 60%, rgba(248, 247, 244, .55) 100%); }
-  .hero-photo { object-position: center; }
+  .hero-photo, .hero-video { object-position: center; }
   .hero-inner { min-height: 560px; justify-content: flex-end; }
   .hero-texte { width: 52%; max-width: none; padding-inline: 24px; display: flex; flex-direction: column; align-items: center; }
 
@@ -447,3 +448,47 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
 .vignette-admin img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1px solid var(--gris); }
 .vignette-admin button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: var(--rouge); color: #fff; font-size: 14px; line-height: 1; cursor: pointer; }
 @media (min-width: 700px) { .avis-liste { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Accueil : vidéo de présentation ---------- */
+.video-vitrine { background: linear-gradient(160deg, var(--marine) 0%, var(--marine-2) 60%, #16376b 100%); color: var(--blanc); padding-block: 56px 64px; border-top: 3px solid var(--or); border-bottom: 3px solid var(--or); }
+.video-entete { text-align: center; margin-bottom: 28px; }
+.video-entete h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 8px; color: var(--blanc); }
+.video-entete h2::after { content: ""; display: block; width: 56px; height: 2px; background: var(--or); margin: 14px auto 0; }
+.video-entete p { margin: 14px auto 0; max-width: 520px; color: rgba(255, 255, 255, .78); font-size: .98rem; }
+
+.video-cadre { position: relative; width: min(960px, 100%); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; border: 1.5px solid rgba(229, 169, 35, .55); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 6px rgba(255, 255, 255, .05); }
+.video-cadre video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; background: #000; }
+.video-cadre:fullscreen { border-radius: 0; border: 0; width: 100%; aspect-ratio: auto; }
+.video-cadre:fullscreen video { object-fit: contain; }
+
+/* Grand bouton central (avant la lecture) */
+.video-grand-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; cursor: pointer; background: linear-gradient(180deg, rgba(7, 26, 53, .15) 0%, rgba(7, 26, 53, .55) 100%); transition: opacity .35s, visibility .35s; }
+.video-grand-icone { position: relative; display: grid; place-items: center; width: clamp(64px, 12vw, 92px); aspect-ratio: 1; padding: clamp(18px, 3.4vw, 26px) clamp(16px, 3vw, 24px) clamp(18px, 3.4vw, 26px) clamp(22px, 3.8vw, 30px); border-radius: 50%; background: var(--or); color: var(--marine); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); transition: transform .25s, background .25s; }
+.video-grand-icone::before, .video-grand-icone::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--or); animation: video-pulse 2.4s ease-out infinite; }
+.video-grand-icone::after { animation-delay: 1.2s; }
+.video-grand-play:hover .video-grand-icone { transform: scale(1.08); background: #f0b835; }
+@keyframes video-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+.video-cadre.a-demarre .video-grand-play { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Barre de contrôle */
+.video-controles { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 28px 14px 12px; background: linear-gradient(0deg, rgba(7, 26, 53, .92) 0%, rgba(7, 26, 53, 0) 100%); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.video-cadre.a-demarre .video-controles { opacity: 1; transform: none; }
+.video-cadre.en-lecture:not(:hover):not(:focus-within) .video-controles { opacity: 0; transform: translateY(6px); }
+.video-btn { flex: none; width: 36px; height: 36px; padding: 8px; border: 0; border-radius: 50%; background: transparent; color: var(--blanc); cursor: pointer; transition: color .2s, background .2s; }
+.video-btn:hover { color: var(--or); background: rgba(255, 255, 255, .1); }
+.video-temps { flex: none; min-width: 34px; font-size: .78rem; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .85); }
+
+/* Barre de progression dorée */
+.video-barre { --p: 0%; flex: 1 1 auto; min-width: 0; height: 18px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.video-barre::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--or) var(--p), rgba(255, 255, 255, .28) var(--p)); }
+.video-barre::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .28); }
+.video-barre::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--or); }
+.video-barre::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--or); border: 2px solid var(--blanc); box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.video-barre::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--or); border: 2px solid var(--blanc); }
+
+@media (max-width: 599px) {
+  .video-vitrine { padding-block: 40px 44px; }
+  .video-cadre { border-radius: 12px; }
+  .video-controles { gap: 4px; padding-inline: 8px; }
+  .video-btn { width: 32px; height: 32px; padding: 6px; }
+}

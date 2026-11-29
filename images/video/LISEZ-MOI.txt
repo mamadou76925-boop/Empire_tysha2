@@ -1,0 +1,9 @@
+Déposez ici votre vidéo, nommée exactement :  presentation.mp4
+
+Conseils pour qu'elle soit belle ET rapide :
+- Format MP4 (codec H.264), rapport 16:9 (horizontal), 1080p maximum
+- Durée idéale : 15 à 45 secondes
+- Poids : moins de 25 Mo (limite de Cloudflare Pages) — visez 5 à 10 Mo
+- Si elle est trop lourde, compressez-la gratuitement avec HandBrake (préréglage « Fast 1080p30 »)
+
+Tant que le fichier n'est pas là, la section vidéo reste cachée sur le site.
