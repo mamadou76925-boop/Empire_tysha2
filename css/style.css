@@ -492,27 +492,3 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
   .video-controles { gap: 4px; padding-inline: 8px; }
   .video-btn { width: 32px; height: 32px; padding: 6px; }
 }
-
-/* ---------- Portant (page d'accueil) ---------- */
-.portant-scene { position: relative; background: var(--marine); border-radius: 16px; overflow: hidden; min-height: 240px; }
-.portant-barre { position: absolute; top: 34px; left: 0; right: 0; height: 9px; z-index: 1;
-  background: linear-gradient(#fff3d1, var(--or) 45%, #8a6210); box-shadow: 0 6px 14px rgba(0,0,0,.4); }
-.portant-piste { --piece: min(230px, 62vw); position: relative; z-index: 2; display: flex; list-style: none; margin: 0;
-  padding: 16px calc(50% - var(--piece) / 2) 28px; overflow-x: auto; scroll-snap-type: x mandatory;
-  perspective: 900px; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--or) transparent; }
-.portant-piste.glisse { scroll-snap-type: none; cursor: grabbing; }
-.portant-piece { flex: 0 0 var(--piece); scroll-snap-align: center; text-align: center; padding: 0 8px; }
-.portant-piece a { display: block; color: var(--blanc); text-decoration: none; user-select: none; }
-.portant-cintre, .portant-photo { display: block; transform: rotateY(var(--angle, 0deg)) scale(var(--echelle, 1)); transform-origin: top center; }
-/* crochet + épaules du cintre */
-.portant-cintre { position: relative; height: 58px; }
-.portant-cintre::before { content: ""; position: absolute; left: calc(50% - 10px); top: 8px; width: 16px; height: 20px;
-  border: 2px solid #d9dde3; border-bottom-color: transparent; border-left-color: transparent; border-radius: 50%; }
-.portant-cintre::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 30px;
-  background: #b98552; clip-path: polygon(50% 0, 100% 80%, 98% 100%, 50% 38%, 2% 100%, 0 80%); }
-.portant-photo { height: 290px; margin-top: -8px; border-radius: 28px 28px 8px 8px; overflow: hidden; background: #fff; }
-.portant-photo img { width: 100%; height: 100%; object-fit: contain; }
-.portant-photo em { display: grid; place-items: center; height: 100%; color: var(--marine); }
-.portant-nom { display: block; margin-top: 12px; font-weight: 600; }
-.portant-prix { display: inline-block; margin-top: 4px; padding: 2px 12px; border-radius: 99px; background: var(--or); color: var(--marine); font-weight: 700; }
-.portant-vide { margin: 0; padding: 110px 20px 70px; text-align: center; color: var(--blanc); font-size: 1.1rem; }
