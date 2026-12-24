@@ -8,4 +8,4 @@ Disallow: /migration/
 Disallow: /google-apps-script/
 Disallow: /sw.js
 
-Sitemap: https://tyshaempire.com/sitemap.xml
+Sitemap: https://tyshaempire.tabadian.com/sitemap.xml

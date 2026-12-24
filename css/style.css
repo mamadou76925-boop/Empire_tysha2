@@ -56,7 +56,7 @@ a.social:hover { color: var(--or); }
 .site-header { background: linear-gradient(135deg, var(--marine-2) 0%, #16376b 100%); color: var(--blanc); position: sticky; top: 0; z-index: 50; border-bottom: 3px solid var(--or); box-shadow: 0 4px 14px rgba(7, 26, 53, .25); }
 .header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding-block: 10px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--blanc); margin-right: auto; }
-.brand img { width: auto; height: 84px; border-radius: 12px; object-fit: contain; padding: 3px; background: #fff; border: 3px solid var(--or); box-shadow: 0 0 0 4px rgba(255, 255, 255, .12), 0 4px 14px rgba(0, 0, 0, .35); flex: none; }
+.brand img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: #fff; border: 3px solid var(--or); box-shadow: 0 0 0 4px rgba(255, 255, 255, .12), 0 4px 14px rgba(0, 0, 0, .35); flex: none; }
 .brand-text { font-family: var(--font-titre); font-weight: 700; letter-spacing: .1em; font-size: 1.1rem; line-height: 1.15; }
 .brand-text small { display: block; font-family: var(--font-texte); font-weight: 500; font-size: .6rem; letter-spacing: .42em; color: var(--or); }
 
@@ -279,7 +279,7 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
 .footer-col { padding-block: 22px; border-top: 1px solid rgba(229, 169, 35, .35); }
 .footer-col:first-child { border-top: 0; padding-top: 0; }
 .footer-identite { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.footer-identite img { width: 240px; max-width: 100%; height: auto; border-radius: 12px; background: #fff; padding: 6px; border: 3px solid var(--or); box-shadow: 0 0 0 5px rgba(255, 255, 255, .1); }
+.footer-identite img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; background: #fff; border: 3px solid var(--or); box-shadow: 0 0 0 5px rgba(255, 255, 255, .1); }
 .footer-title { font-family: var(--font-titre); font-size: 1.2rem; font-weight: 700; letter-spacing: .1em; margin: 0; }
 .footer-slogan { margin: 0; font-style: italic; font-size: .9rem; color: rgba(255, 255, 255, .8); }
 .footer-liens { display: grid; gap: 8px; align-content: start; font-size: .9rem; color: rgba(255, 255, 255, .85); }
@@ -318,7 +318,7 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
   .topbar-inner .topbar-socials { display: flex; }
   .header-inner { flex-wrap: nowrap; gap: 20px; padding-block: 14px; }
   .brand { margin-right: 0; }
-  .brand img { height: 96px; }
+  .brand img { width: 96px; height: 96px; }
   .menu-toggle { display: none; }
   .nav { display: flex; flex-direction: row; order: 0; width: auto; gap: 22px; padding: 0; flex: none; }
   .nav a { border: 0; padding: 6px 0; position: relative; }
@@ -358,7 +358,7 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
   .topbar-inner { min-height: 28px; padding-block: 4px; }
   .header-inner { gap: 8px 10px; padding-block: 8px; }
   .brand { gap: 10px; }
-  .brand img { height: 60px; border-width: 2px; box-shadow: 0 0 0 3px rgba(255, 255, 255, .12); }
+  .brand img { width: 60px; height: 60px; border-width: 2px; box-shadow: 0 0 0 3px rgba(255, 255, 255, .12); }
   .brand-text { font-size: .95rem; }
   .brand-text small { font-size: .52rem; letter-spacing: .38em; }
   .icon-btn, .menu-toggle { width: 36px; height: 36px; }
@@ -406,7 +406,7 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
   .footer-grid { grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .footer-col, .footer-col:first-child { border-top: 0; padding-block: 10px; }
   .footer-identite { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding-top: 0; }
-  .footer-identite img { width: 130px; height: auto; border-width: 2px; box-shadow: none; flex: none; }
+  .footer-identite img { width: 84px; height: 84px; border-width: 2px; box-shadow: none; flex: none; }
   .footer-title { font-size: 1rem; }
   .footer-slogan { font-size: .8rem; }
   .footer-liens { font-size: .85rem; gap: 6px; }
@@ -516,6 +516,3 @@ tr.ligne-nouvelle td { animation: surligne 2.4s ease-out; }
 .portant-nom { display: block; margin-top: 12px; font-weight: 600; }
 .portant-prix { display: inline-block; margin-top: 4px; padding: 2px 12px; border-radius: 99px; background: var(--or); color: var(--marine); font-weight: 700; }
 .portant-vide { margin: 0; padding: 110px 20px 70px; text-align: center; color: var(--blanc); font-size: 1.1rem; }
-
-/* Nouveau logo horizontal : le nom est déjà dans l'image */
-.brand-text { display: none; }
