@@ -3,7 +3,7 @@
    Routes : #/  #/boutique  #/promotions  #/produit/ID  #/a-propos  #/contact  #/panier  #/admin
    Le catalogue vient de Supabase (catalogue.js) ; la connexion gérante, de Supabase Auth (auth.js).
    ========================================================== */
-import { sectionPortant, initPortant, CATEGORIE_PORTANT } from "./portant.js";
+import { CATEGORIE_PORTANT } from "./portant.js";
 import {
   getOrders, saveOrders, addOrder, getCart, saveCart, getFavs, saveFavs, nettoyerAnciennesDonnees,
 } from "./storage.js";
@@ -314,7 +314,6 @@ function pageAccueil() {
       </div>
     </section>
     ${sectionVideo()}
-    ${sectionPortant()}
 
     <section class="container" aria-labelledby="titreCoeur">
       <div class="section-titre"><h2 id="titreCoeur">Nos coups de cœur</h2></div>
@@ -329,7 +328,6 @@ function pageAccueil() {
     </section>` : ""}
 `;
   initVideoAccueil();
-  initPortant({ esc, fcfa });
   // Bannière animée : désactivée pour les personnes qui ont demandé moins d'animations (l'image fixe reste).
   const hv = app.querySelector(".hero-video");
   if (hv) {
